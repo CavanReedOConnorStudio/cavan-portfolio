@@ -10,7 +10,7 @@ const { work } = Astro.props;
 const auctionEnabled = Boolean(work.auction?.enabled);
 const startPrice = work.auction?.startingPrice ?? smallScaleSettings.startingPrice;
 ---
-<ArtworkLayout title={`${work.title} · ${smallScaleSettings.title}`}>
+<ArtworkLayout current="shop" title={`${work.title} · ${smallScaleSettings.title}`}>
   <main class="artwork-page">
     <a class="back-link" href="/small-scale/">← Back to the exhibition</a>
     <div class="artwork-layout">
