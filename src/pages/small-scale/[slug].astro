@@ -1,0 +1,68 @@
+---
+import ArtworkLayout from "../../layouts/ArtworkLayout.astro";
+import { smallScaleWorks, smallScaleSettings } from "../../data/smallScale.js";
+export function getStaticPaths() {
+  return smallScaleWorks
+    .filter((work) => work.status === "published")
+    .map((work) => ({ params: { slug: work.slug }, props: { work } }));
+}
+const { work } = Astro.props;
+const auctionEnabled = Boolean(work.auction?.enabled);
+const startPrice = work.auction?.startingPrice ?? smallScaleSettings.startingPrice;
+---
+<ArtworkLayout title={`${work.title} · ${smallScaleSettings.title}`}>
+  <main class="artwork-page">
+    <a class="back-link" href="/small-scale/">← Back to the exhibition</a>
+    <div class="artwork-layout">
+      <div class="image-column">
+        <div class="main-image"><img src={work.image} alt={work.title} /></div>
+        {work.gallery?.length > 0 && <div class="image-thumbnails">{work.gallery.map((image) => <img src={image} alt={`${work.title} detail`} loading="lazy" />)}</div>}
+      </div>
+      <aside class="artwork-information">
+        <p class="eyebrow">On A Small Scale · {work.year ?? "Exhibition work"}</p>
+        <h1>{work.title}</h1>
+        <p class="artist-name">Cavan Reed-O'Connor</p>
+        {work.description && <p class="description">{work.description}</p>}
+        <dl class="artwork-meta">
+          {work.medium && <div><dt>Medium</dt><dd>{work.medium}</dd></div>}
+          {work.dimensions && <div><dt>Dimensions</dt><dd>{work.dimensions}</dd></div>}
+          {work.support && <div><dt>Support</dt><dd>{work.support}</dd></div>}
+        </dl>
+        <section class="auction-panel">
+          <p class="auction-heading">{auctionEnabled ? "Auction" : "Availability"}</p>
+          {auctionEnabled ? (
+            <>
+              <p class="starting-price">Starting price <strong>£{startPrice}</strong></p>
+              <p class="bid-note">Bids increase in £{smallScaleSettings.bidIncrement} increments.</p>
+              <p class="auction-placeholder">Bidding details will be available when the auction opens.</p>
+            </>
+          ) : <p class="auction-placeholder">Further information will be announced with the exhibition.</p>}
+        </section>
+      </aside>
+    </div>
+  </main>
+</ArtworkLayout>
+<style>
+  .artwork-page { max-width: 1500px; margin: 0 auto; padding: 36px 40px 100px; }
+  .back-link { display: inline-block; color: #777; font-size: 12px; margin-bottom: 34px; }
+  .back-link:hover { color: #111; }
+  .artwork-layout { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(260px,.75fr); gap: clamp(38px,7vw,110px); align-items: start; }
+  .main-image { background: #f5f4f1; min-height: 420px; display: flex; align-items: center; justify-content: center; }
+  .main-image img { display: block; max-width: 100%; max-height: 78vh; object-fit: contain; }
+  .image-thumbnails { display: flex; gap: 10px; margin-top: 12px; }
+  .image-thumbnails img { width: 76px; height: 90px; object-fit: cover; background: #f5f4f1; }
+  .artwork-information { position: sticky; top: 40px; padding-top: 12px; }
+  .eyebrow { color: #777; font-size: 10px; text-transform: uppercase; letter-spacing: .13em; }
+  h1 { font-size: clamp(25px,3vw,36px); font-weight: 400; letter-spacing: -.035em; line-height: 1.2; margin: 18px 0 8px; }
+  .artist-name { font-size: 13px; color: #777; }
+  .description { font-size: 14px; line-height: 1.8; margin-top: 34px; max-width: 440px; }
+  .artwork-meta { border-top: 1px solid #e5e5e5; margin-top: 38px; padding-top: 18px; display: grid; gap: 13px; }
+  .artwork-meta div { display: flex; justify-content: space-between; gap: 20px; font-size: 12px; }
+  dt { color: #888; } dd { text-align: right; }
+  .auction-panel { border-top: 1px solid #e5e5e5; margin-top: 38px; padding-top: 18px; }
+  .auction-heading { text-transform: uppercase; letter-spacing: .12em; font-size: 10px; margin-bottom: 18px; }
+  .starting-price { display: flex; justify-content: space-between; font-size: 13px; }
+  .starting-price strong { font-weight: 500; }
+  .bid-note, .auction-placeholder { font-size: 12px; color: #777; margin-top: 9px; line-height: 1.6; }
+  @media(max-width: 850px) { .artwork-layout { grid-template-columns: 1fr; } .artwork-information { position: static; } .artwork-page { padding: 26px 22px 70px; } .main-image { min-height: 260px; } }
+</style>
