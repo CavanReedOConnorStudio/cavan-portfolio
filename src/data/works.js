@@ -1,5 +1,26 @@
 export const works = [
   {
+    slug: "dean-terrace-edinburgh",
+    title: "Dean Terrace, Edinburgh",
+    image: "/images/dean_terrace_edinburgh.webp",
+    thumb: "/images/dean_terrace_edinburgh-thumb.webp",
+    year: "2026",
+    medium: "Oil on Artist Board",
+    size: "15 x 21 cm",
+    description: ""
+  },
+  {
+    slug: "circus-lane-edinburgh",
+    title: "Circus Lane, Edinburgh",
+    image: "/images/circus_lane_edinburgh.webp",
+    thumb: "/images/circus_lane_edinburgh-thumb.webp",
+    year: "2026",
+    medium: "Oil on Artist Board",
+    size: "15 x 21 cm",
+    description: ""
+  },
+
+  {
     slug: "le-mistral",
     title: "Le Mistral, Paris",
     image: "/images/le-mistral.webp",
