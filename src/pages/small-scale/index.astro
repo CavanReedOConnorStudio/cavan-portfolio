@@ -1,7 +1,9 @@
 ---
 import ArtworkLayout from "../../layouts/ArtworkLayout.astro";
 import { smallScaleWorks, smallScaleSettings } from "../../data/smallScale.js";
+import { works } from "../../data/works.js";
 const publishedWorks = smallScaleWorks.filter((work) => work.status === "published");
+const availableWorks = works.filter((work) => work.availability === "available");
 ---
 <ArtworkLayout current="shop" title={smallScaleSettings.title}>
   <section class="small-scale-page">
@@ -11,7 +13,6 @@ const publishedWorks = smallScaleWorks.filter((work) => work.status === "publish
       <p class="intro">{smallScaleSettings.subtitle}</p>
       <div class="heading-rule"></div>
       <p class="work-count">{publishedWorks.length ? `${publishedWorks.length} works` : "Exhibition catalogue"}</p>
-      <a class="paintings-link" href="/small-scale/paintings/">Paintings <span aria-hidden="true">→</span></a>
     </div>
 
     {publishedWorks.length > 0 ? (
@@ -37,6 +38,35 @@ const publishedWorks = smallScaleWorks.filter((work) => work.status === "publish
       </div>
     )}
   </section>
+
+  <section class="selected-works-section" aria-labelledby="selected-works-heading">
+    <div class="section-heading">
+      <p class="eyebrow">Available works</p>
+      <h2 id="selected-works-heading">Selected Works</h2>
+      <p>Original paintings currently available.</p>
+    </div>
+
+    {availableWorks.length > 0 ? (
+      <div class="small-scale-grid">
+        {availableWorks.map((work) => (
+          <a class="small-scale-card" href={`/works/${work.slug}/`}>
+            <div class="card-image">
+              <img src={work.thumb || work.image} alt={work.title} loading="lazy" />
+            </div>
+            <div class="card-caption">
+              <h3>{work.title}</h3>
+              <p>{work.medium}{work.size ? ` · ${work.size}` : ""}</p>
+              <span class="available-label"><i aria-hidden="true"></i>Available</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="empty-selected-works">
+        <p>There are no paintings currently available.</p>
+      </div>
+    )}
+  </section>
 </ArtworkLayout>
 
 <style>
@@ -46,8 +76,14 @@ const publishedWorks = smallScaleWorks.filter((work) => work.status === "publish
   h1 { font-size: clamp(32px, 5vw, 58px); font-weight: 400; letter-spacing: -.045em; margin: 20px 0 8px; }
   .intro { font-size: 15px; color: #666; }
   .heading-rule { width: 42px; height: 1px; background: #bbb; margin: 30px auto 18px; }
-  .paintings-link { display: inline-block; margin-top: 22px; color: #333; font-size: 12px; border-bottom: 1px solid #aaa; padding-bottom: 5px; }
-  .paintings-link span { margin-left: 8px; }
+  .selected-works-section { margin-top: 120px; }
+  .section-heading { text-align: center; margin: 0 auto 55px; }
+  .section-heading h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 400; letter-spacing: -.04em; margin: 15px 0 9px; }
+  .section-heading > p:last-child { color: #777; font-size: 14px; }
+  .card-caption h3 { font-size: 14px; font-weight: 500; letter-spacing: 0; margin: 0; }
+  .available-label { display: flex; align-items: center; gap: 7px; color: #398653; font-size: 11px; margin-top: 9px; }
+  .available-label i { width: 7px; height: 7px; border-radius: 50%; background: #398653; }
+  .empty-selected-works { text-align: center; border-top: 1px solid #e6e6e6; border-bottom: 1px solid #e6e6e6; padding: 65px 20px; color: #777; font-size: 14px; }
   .small-scale-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 54px 28px; }
   .small-scale-card { display: block; min-width: 0; }
   .card-image { background: transparent; aspect-ratio: 4 / 5; overflow: hidden; }
@@ -61,6 +97,6 @@ const publishedWorks = smallScaleWorks.filter((work) => work.status === "publish
   .empty-index { display: block; font-size: 10px; letter-spacing: .14em; color: #999; margin-bottom: 22px; }
   .empty-catalogue p { font-size: 18px; margin-bottom: 8px; }
   .empty-catalogue span:last-child { color: #777; font-size: 13px; }
-  @media(max-width: 900px) { .small-scale-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 36px 20px; } .small-scale-page { padding: 55px 24px 80px; } }
+  @media(max-width: 900px) { .selected-works-section { margin-top: 90px; } .small-scale-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 36px 20px; } .small-scale-page { padding: 55px 24px 80px; } }
   @media(max-width: 560px) { .small-scale-grid { grid-template-columns: 1fr 1fr; gap: 28px 12px; } .small-scale-page { padding: 40px 16px 70px; } .card-caption h2 { font-size: 12px; } .card-caption p { font-size: 11px; } }
 </style>
