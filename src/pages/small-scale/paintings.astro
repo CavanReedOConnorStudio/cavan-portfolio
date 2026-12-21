@@ -2,7 +2,7 @@
 import ArtworkLayout from "../../layouts/ArtworkLayout.astro";
 import { works } from "../../data/works.js";
 
-const availableWorks = works.filter((work) => work.available === true);
+const availableWorks = works.filter((work) => work.availability === "available");
 ---
 
 <ArtworkLayout title="Paintings" current="shop">
