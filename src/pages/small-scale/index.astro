@@ -3,7 +3,7 @@ import ArtworkLayout from "../../layouts/ArtworkLayout.astro";
 import { smallScaleWorks, smallScaleSettings } from "../../data/smallScale.js";
 const publishedWorks = smallScaleWorks.filter((work) => work.status === "published");
 ---
-<ArtworkLayout title={smallScaleSettings.title}>
+<ArtworkLayout current="shop" title={smallScaleSettings.title}>
   <section class="small-scale-page">
     <div class="exhibition-heading">
       <p class="eyebrow">Cavan Reed-O'Connor · Exhibition</p>
