@@ -11,6 +11,7 @@ const publishedWorks = smallScaleWorks.filter((work) => work.status === "publish
       <p class="intro">{smallScaleSettings.subtitle}</p>
       <div class="heading-rule"></div>
       <p class="work-count">{publishedWorks.length ? `${publishedWorks.length} works` : "Exhibition catalogue"}</p>
+      <a class="paintings-link" href="/small-scale/paintings/">Paintings <span aria-hidden="true">→</span></a>
     </div>
 
     {publishedWorks.length > 0 ? (
@@ -45,9 +46,11 @@ const publishedWorks = smallScaleWorks.filter((work) => work.status === "publish
   h1 { font-size: clamp(32px, 5vw, 58px); font-weight: 400; letter-spacing: -.045em; margin: 20px 0 8px; }
   .intro { font-size: 15px; color: #666; }
   .heading-rule { width: 42px; height: 1px; background: #bbb; margin: 30px auto 18px; }
+  .paintings-link { display: inline-block; margin-top: 22px; color: #333; font-size: 12px; border-bottom: 1px solid #aaa; padding-bottom: 5px; }
+  .paintings-link span { margin-left: 8px; }
   .small-scale-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 54px 28px; }
   .small-scale-card { display: block; min-width: 0; }
-  .card-image { background: #f5f4f1; aspect-ratio: 4 / 5; overflow: hidden; }
+  .card-image { background: transparent; aspect-ratio: 4 / 5; overflow: hidden; }
   .card-image img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .5s ease; }
   .small-scale-card:hover .card-image img { transform: scale(1.025); }
   .card-caption { padding-top: 13px; }
