@@ -1,0 +1,63 @@
+---
+import ArtworkLayout from "../../layouts/ArtworkLayout.astro";
+import { smallScaleWorks, smallScaleSettings } from "../../data/smallScale.js";
+const publishedWorks = smallScaleWorks.filter((work) => work.status === "published");
+---
+<ArtworkLayout title={smallScaleSettings.title}>
+  <section class="small-scale-page">
+    <div class="exhibition-heading">
+      <p class="eyebrow">Cavan Reed-O'Connor · Exhibition</p>
+      <h1>{smallScaleSettings.title}</h1>
+      <p class="intro">{smallScaleSettings.subtitle}</p>
+      <div class="heading-rule"></div>
+      <p class="work-count">{publishedWorks.length ? `${publishedWorks.length} works` : "Exhibition catalogue"}</p>
+    </div>
+
+    {publishedWorks.length > 0 ? (
+      <div class="small-scale-grid">
+        {publishedWorks.map((work) => (
+          <a class="small-scale-card" href={`/small-scale/${work.slug}/`}>
+            <div class="card-image">
+              <img src={work.image} alt={work.title} loading="lazy" />
+            </div>
+            <div class="card-caption">
+              <h2>{work.title}</h2>
+              <p>{work.medium}{work.dimensions ? ` · ${work.dimensions}` : ""}</p>
+              {work.auction?.enabled && <span class="auction-label">Auction</span>}
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="empty-catalogue">
+        <span class="empty-index">01 — 00</span>
+        <p>The exhibition catalogue is being prepared.</p>
+        <span>Works will appear here when they are ready to be published.</span>
+      </div>
+    )}
+  </section>
+</ArtworkLayout>
+
+<style>
+  .small-scale-page { max-width: 1500px; margin: 0 auto; padding: 72px 40px 110px; }
+  .exhibition-heading { text-align: center; margin: 0 auto 62px; max-width: 760px; }
+  .eyebrow, .work-count { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: #777; }
+  h1 { font-size: clamp(32px, 5vw, 58px); font-weight: 400; letter-spacing: -.045em; margin: 20px 0 8px; }
+  .intro { font-size: 15px; color: #666; }
+  .heading-rule { width: 42px; height: 1px; background: #bbb; margin: 30px auto 18px; }
+  .small-scale-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 54px 28px; }
+  .small-scale-card { display: block; min-width: 0; }
+  .card-image { background: #f5f4f1; aspect-ratio: 4 / 5; overflow: hidden; }
+  .card-image img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .5s ease; }
+  .small-scale-card:hover .card-image img { transform: scale(1.025); }
+  .card-caption { padding-top: 13px; }
+  .card-caption h2 { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+  .card-caption p { margin-top: 3px; color: #777; font-size: 12px; }
+  .auction-label { display: inline-block; margin-top: 8px; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+  .empty-catalogue { border-top: 1px solid #e6e6e6; border-bottom: 1px solid #e6e6e6; padding: 80px 20px; text-align: center; }
+  .empty-index { display: block; font-size: 10px; letter-spacing: .14em; color: #999; margin-bottom: 22px; }
+  .empty-catalogue p { font-size: 18px; margin-bottom: 8px; }
+  .empty-catalogue span:last-child { color: #777; font-size: 13px; }
+  @media(max-width: 900px) { .small-scale-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 36px 20px; } .small-scale-page { padding: 55px 24px 80px; } }
+  @media(max-width: 560px) { .small-scale-grid { grid-template-columns: 1fr 1fr; gap: 28px 12px; } .small-scale-page { padding: 40px 16px 70px; } .card-caption h2 { font-size: 12px; } .card-caption p { font-size: 11px; } }
+</style>
