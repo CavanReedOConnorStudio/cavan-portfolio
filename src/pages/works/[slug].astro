@@ -241,4 +241,59 @@ const next = works[index + 1];
   if (prev?.image) preload(prev.image);
 </script>
 
+
+<style>
+  .detail {
+    max-width: 1500px;
+    grid-template-columns: minmax(0, 1.65fr) minmax(260px, .75fr);
+    gap: clamp(38px, 7vw, 110px);
+    align-items: start;
+    padding: 38px 40px 100px;
+  }
+  .detail-image {
+    background: #f5f4f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+  }
+  .detail-image img {
+    max-height: 78vh;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .info {
+    position: sticky;
+    top: 40px;
+    transform: none;
+    gap: 20px;
+    padding-top: 12px;
+  }
+  .info h1 {
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 400;
+    letter-spacing: -.035em;
+    line-height: 1.2;
+  }
+  .meta {
+    border-top: 1px solid #e5e5e5;
+    padding-top: 18px;
+    font-size: 12px;
+    gap: 13px;
+  }
+  .description { font-size: 14px; line-height: 1.8; }
+  .back, .nav-link { font-size: 12px; }
+  .divider { background: #e5e5e5; }
+  @media(max-width: 900px) {
+    .detail { grid-template-columns: 1fr; gap: 34px; padding: 28px 22px 70px; }
+    .detail-image { min-height: 260px; }
+    .detail-image img { max-height: 75vh; }
+    .info { position: static; transform: none; }
+  }
+  @media(max-width: 560px) {
+    .detail { padding: 24px 16px 60px; }
+  }
+</style>
+
 </ArtworkLayout>
