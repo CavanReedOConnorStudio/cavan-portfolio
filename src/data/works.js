@@ -33,7 +33,7 @@ export const works = [
     year: "2026",
     medium: "Oil on Panel",
     size: "18 x 22 cm",
-    availability: "avaliable",
+    availability: "available",
     description: ""
   },
   {
@@ -44,7 +44,7 @@ export const works = [
     year: "2026",
     medium: "Oil on Canvas",
     size: "40 x 50 cm",
-    availability: "avaliable",
+    availability: "available",
     description: ""
   },
   {
@@ -77,7 +77,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Panel",
     size: "20 x 25 cm",
-    availability: "avaliable",
+    availability: "available",
     description: ""
   },
   {
@@ -88,7 +88,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Panel",
     size: "20 x 25 cm",
-    availability: "avaliable",
+    availability: "available",
     description: ""
   },
   {
@@ -99,7 +99,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Panel",
     size: "20 x 25 cm",
-    availability: "avaliable",
+    availability: "available",
     description: ""
   },
   {
@@ -165,7 +165,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Canvas",
     size: "130 x 100 cm",
-    availability: "avaliable",
+    availability: "available",
     description: ""
   },
   {
@@ -176,7 +176,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Canvas",
     size: "40 x 50 cm",
-    availability: "avaliable",
+    availability: "available",
     description: ""
   },
   {
@@ -187,7 +187,7 @@ export const works = [
     year: "2024",
     medium: "Oil on Panel",
     size: "42 x 63 cm",
-    availability: "avaliable",
+    availability: "available",
     description: ""
   },
   {
@@ -198,7 +198,7 @@ export const works = [
     year: "2024",
     medium: "Oil on Panel",
     size: "42 x 63 cm",
-    availability: "avaliable",
+    availability: "available",
     description: ""
   },
   {
@@ -209,7 +209,7 @@ export const works = [
     year: "2024",
     medium: "Oil on Panel",
     size: "23 x 35 cm",
-    availability: "avaliable",
+    availability: "available",
     description: ""
   },
   {
@@ -220,7 +220,7 @@ export const works = [
     year: "2024",
     medium: "Oil on Panel",
     size: "20 x 23 cm",
-    availability: "avaliable",
+    availability: "available",
     description: ""
   },
   {
