@@ -38,10 +38,10 @@ const worksByYear = years.map((year) => ({
                 <h3>{work.title}</h3>
                 <p>{work.medium || ""}</p>
                 {work.size && <span>{work.size}</span>}
-                {typeof work.available === "boolean" && (
-                  <span class:list={["availability", work.available ? "is-available" : "is-unavailable"]}>
+                {work.availability && (
+                  <span class:list={["availability", work.availability === "available" ? "is-available" : work.availability === "sold" ? "is-sold" : "is-unlisted"]}>
                     <i aria-hidden="true"></i>
-                    {work.available ? "Available" : "Not available"}
+                    {work.availability === "available" ? "Available" : work.availability === "sold" ? "Sold" : "Not listed"}
                   </span>
                 )}
               </div>
@@ -92,7 +92,8 @@ const worksByYear = years.map((year) => ({
   .work-caption .availability { display: flex; align-items: center; gap: 7px; margin-top: 9px; font-size: 11px; }
   .availability i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #999; }
   .availability.is-available i { background: #398653; }
-  .availability.is-unavailable i { background: #bd4b4b; }
+  .availability.is-sold i { background: #bd4b4b; }
+  .availability.is-unlisted i { background: #999; }
   @media(max-width:900px) { .works-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 36px 20px; } .works-page { padding: 55px 24px 80px; } }
   @media(max-width:560px) { .works-grid { grid-template-columns: 1fr 1fr; gap: 28px 12px; } .works-page { padding: 40px 16px 70px; } .work-caption h3 { font-size: 12px; } .work-caption p,.work-caption span { font-size: 11px; } .year-section { margin-top: 55px; } }
 </style>
