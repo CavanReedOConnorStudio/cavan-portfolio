@@ -1,3 +1,7 @@
+// Set availability on each artwork to one of:
+// "available" — show a green Available marker and include it on the Paintings page
+// "sold"      — show a red Sold marker
+// "unlisted" — no sale claim; keep it off the Paintings page
 export const works = [
   {
     slug: "dean-terrace-edinburgh",
@@ -7,6 +11,7 @@ export const works = [
     year: "2026",
     medium: "Oil on Artist Board",
     size: "15 x 21 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -17,9 +22,9 @@ export const works = [
     year: "2026",
     medium: "Oil on Artist Board",
     size: "15 x 21 cm",
+    availability: "unlisted",
     description: ""
   },
-
   {
     slug: "le-mistral",
     title: "Le Mistral, Paris",
@@ -28,6 +33,7 @@ export const works = [
     year: "2026",
     medium: "Oil on Panel",
     size: "18 x 22 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -38,6 +44,7 @@ export const works = [
     year: "2026",
     medium: "Oil on Canvas",
     size: "40 x 50 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -48,6 +55,7 @@ export const works = [
     year: "2026",
     medium: "Oil on Canvas",
     size: "30 x 40 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -58,6 +66,7 @@ export const works = [
     year: "2026",
     medium: "Oil on Canvas",
     size: "30 x 40 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -68,6 +77,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Panel",
     size: "20 x 25 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -78,6 +88,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Panel",
     size: "20 x 25 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -88,6 +99,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Panel",
     size: "20 x 25 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -98,6 +110,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Panel",
     size: "20 x 25 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -108,6 +121,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Panel",
     size: "20 x 25 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -118,6 +132,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Panel",
     size: "20 x 25 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -128,6 +143,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Canvas",
     size: "120 x 185 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -138,6 +154,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Canvas",
     size: "120 x 185 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -148,6 +165,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Canvas",
     size: "130 x 100 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -158,6 +176,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Canvas",
     size: "40 x 50 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -168,6 +187,7 @@ export const works = [
     year: "2024",
     medium: "Oil on Panel",
     size: "42 x 63 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -178,6 +198,7 @@ export const works = [
     year: "2024",
     medium: "Oil on Panel",
     size: "42 x 63 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -188,6 +209,7 @@ export const works = [
     year: "2024",
     medium: "Oil on Panel",
     size: "23 x 35 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -198,6 +220,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Panel",
     size: "20 x 23 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -208,6 +231,7 @@ export const works = [
     year: "2025",
     medium: "Oil on Canvas",
     size: "100 x 100 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -218,6 +242,7 @@ export const works = [
     year: "2023",
     medium: "Oil on Canvas",
     size: "152 x 213 cm",
+    availability: "unlisted",
     description: ""
   },
   {
@@ -228,6 +253,7 @@ export const works = [
     year: "2023",
     medium: "Oil on Canvas",
     size: "60 x 75 cm",
+    availability: "unlisted",
     description: ""
   }
 ];
